@@ -1,11 +1,12 @@
 import React, { useState } from "react";
 import type { Event, EventTime } from "../Interfaces/Events";
-
-    const daysOwWeek = ["Sun", "Mon", "Tue","Wed", "Thu", "Fri","Sat"];
-    const monthsOfYear = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-    const currentDate = new Date();
+import { getCurrentDate, getDaysOfWeek, getMonthsOfYear } from "../Utilities/dataHelpers";
 
 const CalendaApp = () : React.JSX.Element => {
+    const currentDate = getCurrentDate();
+    const daysOwWeek = getDaysOfWeek();
+    const monthsOfYear = getMonthsOfYear();
+
     const [currentMonth, setCurrentMonth] = useState<number>(currentDate.getMonth());
     const [currentYear, setCurrentYear] = useState<number>(currentDate.getFullYear());
     const [selectedDate, setSelectedDate] = useState<Date>(currentDate);
@@ -30,10 +31,13 @@ const CalendaApp = () : React.JSX.Element => {
 
     const handleDayClick = (day: number) : void => {
         const clickedDate = new Date(currentYear, currentMonth, day);
-        const today = new Date();       
+        const today = new Date();    
+        
+        
 
         if (clickedDate >= today || isSameDate(clickedDate, today)) {
             setShowEventPopup(true);
+            console.log("Here")
             setSelectedDate(clickedDate);
             setEventTime({hours: "00", minutes: "00"});
             setEventText("");
